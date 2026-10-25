@@ -1,0 +1,26 @@
+version: 2
+updates:
+  # Keeps the SHA-pinned actions in .github/workflows up to date
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    target-branch: "development"
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(ci)"
+
+  # Base images in the Dockerfile (oven/bun, node)
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    target-branch: "development"
+    commit-message:
+      prefix: "chore(docker)"
+
+  # npm/bun dependencies are intentionally not configured yet: the repo has both
+  # bun.lockb (used by Docker) and a stale package-lock.json. Pick one lockfile
+  # first (e.g. migrate to the text-based bun.lock and use the "bun" ecosystem).
